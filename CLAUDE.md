@@ -36,6 +36,13 @@ Free, offline tools in `tools/` (see `tools/README.md`): `tools/az narrate | say
 `sh tools/setup_env.sh` installs anything missing (`--check` reports). Local narration costs no credits, but rule 1
 still applies: narrate only an approved script (`az narrate … --check` shows pronunciations without making audio).
 
+## YouTube Agent Skill (both series)
+The `yt-*` skills in `.claude/skills/` (Jakeschincariol/youtube-agent-skill, MIT; see
+`.claude/skills/YOUTUBE-AGENT-SKILL.md`) help with hooks, titles and thumbnail text, descriptions, comments,
+weekly plans and retention reads. Voice profiles: `.claude/youtube/voice-songs.md`, `voice-bestiary.md`. The
+rules and conventions above win: a hook must fit the narrator's tone (the hook scorer is tuned for
+creator-advice videos and rates lore cold opens low), and a `/yt-script` script still needs approval.
+
 ## Spellings (both series)
 Azul, Ambershire, Nightingale's palace, Aquarion, the Great Oak, the Royal Archives, Lady Jane, the Black
 Witch, the Witch of Hope, the Paladins of Parabellum, the Adventurers' Guild, the Bifrost, Cicada, Agent Kat,

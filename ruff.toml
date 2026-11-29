@@ -1,5 +1,7 @@
 # Lint settings for the repository's Python (run: tools/az lint)
 line-length = 120
+# vendored skill pack, kept identical to upstream (see .claude/skills/YOUTUBE-AGENT-SKILL.md)
+extend-exclude = [".claude/skills"]
 
 [lint]
 select = ["E", "F", "W", "B"]
