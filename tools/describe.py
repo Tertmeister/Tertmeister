@@ -88,7 +88,10 @@ def cuts(path, threshold):
 
 def pick_times(duration, cut_times, every, max_frames):
     """A frame just after every cut, plus a steady sample away from the cuts, thinned evenly to max_frames."""
-    at_cuts = sorted({0.05} | {min(duration - 0.05, c + 0.15) for c in cut_times})
+    at_cuts = []                                      # one frame per cut, even when a dissolve scores twice
+    for t in sorted({0.05} | {min(duration - 0.05, c + 0.15) for c in cut_times}):
+        if not at_cuts or t - at_cuts[-1] >= 0.4:
+            at_cuts.append(t)
     steady, t = [], every
     while t < duration - 0.1:
         if all(abs(t - c) >= 0.4 for c in at_cuts):
@@ -157,7 +160,7 @@ def transcript(path, out):
     text = "\n".join(f"[{ln[0][0]:6.2f}–{ln[-1][1]:6.2f}] " + " ".join(w[2].strip() for w in ln) for ln in lines)
     open(os.path.join(out, "transcript.txt"), "w", encoding="utf-8").write(text + "\n")
     json.dump(words, open(os.path.join(out, "words.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    print(f"· speech: {len(words)} words heard")
+    print(f"· speech: {len(words)} words heard" + ("" if words else " (music, effects or silence only)"))
     return text
 
 
