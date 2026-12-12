@@ -9,6 +9,7 @@ usage: tools/az COMMAND [args]   (each command takes -h)
   narrate SCRIPT OUTDIR [--voice V] [--speed S] [--check]   narrate a script locally (Kokoro), with word timings
   say "text" OUT.wav [--voice V] [--speed S]                speak one line, e.g. to audition a name
   align AUDIO [--script SCRIPT] [--out words.json]          word timings for any recording (Parakeet)
+  describe LINK_OR_FILE [OUTDIR] [--by claude|ollama|none]   describe a video in words (frames + speech + vision model)
   place ASSETS FILM [--open S] [--gap S] [--tail S] [--pin I=T]  lay the lines on a film's timeline
   fx IN.wav OUT.wav [--preset narrator|study|crypt]          mic'd sound for the narration (Pedalboard)
   deliver MASTER.mp4 OUT.mp4 [--vmaf] | --check FILM.mp4     upload copy + Shorts/GitHub checks
@@ -25,6 +26,7 @@ case "$cmd" in
   say)     need; [ $# -ge 2 ] || { echo 'usage: tools/az say "text" OUT.wav [--voice V] [--speed S]'; exit 2; }
            t=$1; o=$2; shift 2; exec "$PY" -I "$TOOLS/narrate.py" "$t" "$o" --say "$@" ;;
   align)   need; exec "$PY" -I "$TOOLS/align.py" "$@" ;;
+  describe) need; exec "$PY" -I "$TOOLS/describe.py" "$@" ;;
   place)   need; exec "$PY" -I "$TOOLS/place.py" "$@" ;;
   fx)      need; exec "$PY" -I "$TOOLS/voicefx.py" "$@" ;;
   deliver) need; exec "$PY" -I "$TOOLS/deliver.py" "$@" ;;

@@ -46,7 +46,7 @@ in_get() { (cd "$LIB" && sh tools/fetch.sh instruments "$1" >>"$LOG" 2>&1); }
 
 # 4. Python extras for tools/ (misaki without its PyTorch extra; spaCy's English model from its GitHub release; linters)
 REQ="kokoro-onnx==0.6.1 sherpa-onnx==2.0.2 pedalboard==0.9.26 pyloudnorm==0.2.0 onnx==1.23.2 spacy==3.8.18 num2words==0.5.14 regex
-ruff==0.17.6 shellcheck-py==0.11.0.1"
+ruff==0.17.6 shellcheck-py==0.11.0.1 yt-dlp[default] anthropic"
 SPACY="en_core_web_sm @ $GH/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
 pip_() { if command -v uv >/dev/null; then uv pip install --quiet --python "$PY" "$@"; else "$PY" -m pip install -q "$@"; fi; }
 py_ok() { [ "$(cat "$LIB/.venv/.azul-tools" 2>/dev/null)" = "$REQ misaki==0.7.4" ] &&

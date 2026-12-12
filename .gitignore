@@ -1,4 +1,5 @@
-__pycache__/
-shorts/ep06-the-bifrost/out/
-bestiary/plate01-gold-wyvern/out/
 .ruff_cache/
+__pycache__/
+bestiary/plate01-gold-wyvern/out/
+described/
+shorts/ep06-the-bifrost/out/
